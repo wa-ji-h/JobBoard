@@ -151,12 +151,12 @@ Depuis la racine, avec Java 17 :
 
 **Dashboard Eureka** — les trois services métier sont enregistrés avec le statut `UP`.
 
-<img src="./docs/screenshots/eureka-dashboard.png" alt="Dashboard Eureka avec Candidat, Candidature et Job en UP" width="100%">
+![Dashboard Eureka avec Candidat, Candidature et Job en UP](docs/screenshots/eureka-dashboard.png)
 
 **Création d'une candidature** — Swagger retourne `201 Created`.
 
-<img src="./docs/screenshots/candidature-post-201.png" alt="Réponse 201 à la création d'une candidature" width="100%">
+![Réponse 201 à la création d'une candidature](docs/screenshots/candidature-post-201.png)
 
 **Candidature en doublon** — le même candidat postule une seconde fois à la même offre; Swagger retourne `409 Conflict`.
 
-<img src="./docs/screenshots/candidature-duplicate-409.png" alt="Réponse 409 pour une candidature en doublon" width="100%">
+![Réponse 409 pour une candidature en doublon](docs/screenshots/candidature-duplicate-409.png)
