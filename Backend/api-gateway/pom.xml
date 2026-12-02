@@ -12,7 +12,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.educonnect</groupId>
+    <groupId>com.esprit</groupId>
     <artifactId>api-gateway</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
@@ -20,7 +20,7 @@
     <description>EduConnect - API Gateway (Spring Cloud Gateway + Eureka)</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>17</java.version>
         <!-- Spring Cloud 2025.1.x est compatible Spring Boot 4.0.x et 4.1.x -->
         <spring-cloud.version>2025.1.5</spring-cloud.version>
     </properties>
@@ -69,23 +69,6 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-autoconfigure</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot</artifactId>
-        </dependency>
-
     </dependencies>
 
     <build>

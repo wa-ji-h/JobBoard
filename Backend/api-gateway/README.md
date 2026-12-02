@@ -39,7 +39,7 @@ Backend/api-gateway/
 ├── mvnw / mvnw.cmd
 ├── README.md
 └── src/main/
-    ├── java/com/educonnect/gateway/
+    ├── java/com/esprit/gateway/
     │   ├── ApiGatewayApplication.java      # @EnableDiscoveryClient
     │   └── config/
     │       ├── StaticRouteConfig.java      # Partie 2, méthode 1 (classe)
