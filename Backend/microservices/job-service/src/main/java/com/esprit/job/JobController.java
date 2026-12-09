@@ -1,23 +1,19 @@
+
 package com.esprit.job;
 
+import com.esprit.job.producer.JobProducer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
 import org.springframework.web.server.ResponseStatusException;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Endpoint de demonstration utilise pour verifier le routage via l'API Gateway
- * et le load balancing entre plusieurs instances.
- */
 @RestController
 @Tag(name = "Offres d'emploi", description = "Consulter et mettre à jour les offres")
 public class JobController {
@@ -26,9 +22,11 @@ public class JobController {
     private String port;
 
     private final JobRepository jobs;
+    private final JobProducer producer;
 
-    public JobController(JobRepository jobs) {
+    public JobController(JobRepository jobs, JobProducer producer) {
         this.jobs = jobs;
+        this.producer = producer;
     }
 
     @GetMapping("/jobs")
@@ -47,7 +45,31 @@ public class JobController {
 
     @GetMapping("/api/jobs")
     public Iterable<JobDto> listJobs() {
-        return jobs.findAll().stream().map(JobEntity::toDto).toList();
+        return jobs.findAll().stream()
+                .map(JobEntity::toDto)
+                .toList();
+    }
+
+
+    @PostMapping("/api/jobs")
+    @ResponseStatus(HttpStatus.CREATED)
+    public JobDto create(@RequestBody JobDto jobDto) {
+
+        JobEntity job = new JobEntity(
+                null,
+                jobDto.name(),
+                jobDto.description(),
+                true,
+                LocalDate.now()
+        );
+
+        // Enregistrer le Job dans MySQL
+        JobEntity savedJob = jobs.save(job);
+
+        // Appeler le Producer
+        producer.sendMessage(savedJob);
+
+        return savedJob.toDto();
     }
 
     @PatchMapping("/api/jobs/{id}/availability")
@@ -55,6 +77,7 @@ public class JobController {
     public JobDto updateAvailability(
             @PathVariable Long id,
             @RequestParam boolean available) {
+
         JobEntity job = findJob(id);
         job.setAvailable(available);
         return job.toDto();
@@ -63,6 +86,7 @@ public class JobController {
     private JobEntity findJob(Long id) {
         return jobs.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Offre " + id + " introuvable"));
+                        HttpStatus.NOT_FOUND,
+                        "Offre " + id + " introuvable"));
     }
 }

@@ -1,3 +1,4 @@
+
 package com.esprit.job;
 
 import org.springframework.boot.CommandLineRunner;
@@ -13,18 +14,24 @@ public class JobDataInitializer {
     CommandLineRunner initializeJobs(JobRepository jobs) {
         return args -> {
             if (jobs.count() == 0) {
+
                 jobs.save(new JobEntity(
-                        1L,
+                        null,
                         "Développeur Java",
                         "Développement d’applications avec Spring Boot.",
                         true,
-                        LocalDate.now().minusDays(7)));
+                        LocalDate.now().minusDays(7)
+                ));
+
                 jobs.save(new JobEntity(
-                        2L,
+                        null,
                         "Ingénieur logiciel",
                         "Conception et maintenance de services distribués.",
                         true,
-                        LocalDate.now().minusDays(2)));
+                        LocalDate.now().minusDays(2)
+                ));
+
+                System.out.println("Jobs initialisés avec succès !");
             }
         };
     }
